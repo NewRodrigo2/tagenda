@@ -1,7 +1,7 @@
 # AGENTE.md — Instrucciones para la IA
 
 ## Propósito
-T/Agenda es una PWA para Android moderno que permite a una persona registrar manualmente su presión arterial y pulso, y revisar el historial para compartirlo en una consulta. La app no diagnostica ni sustituye atención médica.
+T/Agenda es una PWA para Android moderno que permite a una persona registrar manualmente su presión arterial y pulso, y mostrar el historial en pantalla durante una consulta, sin exportarlo ni transmitirlo. La app no diagnostica ni sustituye atención médica.
 
 ## Producto y alcance
 - Mantén la experiencia sencilla: pocos pasos, botones grandes, texto legible y alto contraste.
@@ -17,10 +17,15 @@ T/Agenda es una PWA para Android moderno que permite a una persona registrar man
 - Sigue la identidad acordada: nombre T/Agenda; estilo limpio y sereno; azul oscuro para navegación; turquesa para acciones; verde, amarillo y rojo para estados. El icono combina una “T” con una línea de pulso, sin cruz médica.
 
 ## Reglas de clasificación aprobadas
+- Consulta DOC-004.md para los casos pendientes; no completes por inferencia reglas no aprobadas.
 - Para presión sistólica y diastólica elevadas conjuntamente, aplica los rangos de la Decisión 003 de `MEMORIA-PROYECTO.md`.
 - Para hipertensión sistólica aislada, con diastólica menor de 90 mmHg: sistólica 140–159 mmHg es amarilla; 160 mmHg o más es roja (Decisión 005).
-- Para hipertensión diastólica aislada: diastólica exactamente 90 mmHg es verde; 91–95 mmHg es amarilla; 96 mmHg o más es roja (Decisiones 009 y 010).
+- Para hipertensión diastólica aislada (sistólica ≤139 mmHg y diastólica ≥90 mmHg): 90 mmHg es verde; 91–95 mmHg es amarilla; 96 mmHg o más es roja. En esos casos prevalecen las Decisiones 009–011 sobre D003.
 - No conviertas colores en diagnósticos ni recomendaciones de tratamiento. Si encuentras un caso límite que no esté cubierto claramente, no inventes una regla: consulta `MEMORIA-PROYECTO.md` y pide aclaración.
+
+## Especificaciones
+- Consulta DOC-002.md para requisitos funcionales y pendientes de validación/accesibilidad.
+- Consulta DOC-003.md para seguridad, almacenamiento y límites de las protecciones locales.
 
 ## Seguridad y privacidad
 - No envíes lecturas ni PIN fuera del dispositivo. No registres datos médicos o credenciales en logs, analítica o telemetría.
@@ -30,7 +35,15 @@ T/Agenda es una PWA para Android moderno que permite a una persona registrar man
 ## Reglas de implementación
 - Respeta el stack y los patrones que existan en el repositorio. Antes de añadir dependencias, comprueba si hacen falta.
 - Mantén la compatibilidad con Android moderno y la instalación como PWA; no amplíes el alcance a iOS o escritorio sin autorización.
-- Valida entradas numéricas y evita guardar lecturas incompletas o inválidas. Muestra errores claros y accesibles.
+- Valida entradas enteras de hasta tres cifras, sin decimales; permite y normaliza ceros iniciales al guardar/mostrar (080 → 80): sistólica 50–250 mmHg, diastólica 40–150 mmHg y pulso 40–200 latidos por minuto, inclusive (Decisiones 012–017). No guardes lecturas incompletas o inválidas. Muestra errores claros y accesibles.
 - Añade o actualiza pruebas para los comportamientos que cambies y ejecuta las comprobaciones pertinentes.
 - Registra en `MEMORIA-PROYECTO.md` las nuevas decisiones de producto aprobadas por el usuario, con el siguiente número disponible y sin reescribir decisiones históricas.
 - Si este archivo contradice una decisión posterior aprobada, prevalece la decisión posterior y actualiza las instrucciones para mantenerlas coherentes.
+
+
+
+
+
+
+
+

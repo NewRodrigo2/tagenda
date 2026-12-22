@@ -1,6 +1,6 @@
 # T/Agenda
 
-PWA para que una persona registre manualmente sus lecturas de presión arterial y pulso, y pueda consultarlas durante una cita médica. La aplicación no diagnostica ni sustituye la atención de profesionales de salud.
+PWA para que una persona registre manualmente sus lecturas de presión arterial y pulso, y mostrar el historial en pantalla durante una cita médica, sin exportarlo ni transmitirlo. La aplicación no diagnostica ni sustituye la atención de profesionales de salud.
 
 ## Alcance
 - Diseñada para Android moderno e instalable como PWA.
@@ -20,7 +20,7 @@ Los rangos aprobados se aplican según las Decisiones 003, 005, 009 y 010 de [`M
 
 - Presión sistólica y diastólica elevadas conjuntamente: clasificación según la Decisión 003.
 - Hipertensión sistólica aislada, con diastólica menor de 90 mmHg: sistólica 140–159 mmHg, amarillo; 160 mmHg o más, rojo.
-- Hipertensión diastólica aislada: diastólica de 90 mmHg, verde; 91–95 mmHg, amarillo; 96 mmHg o más, rojo.
+- Hipertensión diastólica aislada (sistólica ≤139 mmHg y diastólica ≥90 mmHg): diastólica de 90 mmHg, verde; 91–95 mmHg, amarillo; 96 mmHg o más, rojo (Decisiones 009–011).
 
 El estado rojo muestra **“Requiere revisión médica”**. Los colores son una referencia visual, no un diagnóstico ni una alerta de urgencia. El pulso no modifica la clasificación.
 
@@ -34,3 +34,13 @@ El PIN se solicita al abrir la aplicación y después de cinco minutos sin uso. 
 
 ## Tecnología
 Frontend con HTML, CSS y JavaScript; PWA instalable y utilizable localmente. Los detalles de implementación del almacenamiento cifrado y compatibilidad se documentarán y verificarán durante el desarrollo.
+
+## Documentación
+- [Alcance y arquitectura](DOC-001.md)
+- [Especificación funcional](DOC-002.md)
+- [Seguridad y almacenamiento](DOC-003.md)
+- [Reglas y matriz de clasificación](DOC-004.md)
+- [Memoria histórica](MEMORIA-PROYECTO.md)
+
+
+

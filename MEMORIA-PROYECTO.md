@@ -144,3 +144,95 @@ Impacto
     • Junto con la Decisión 009, queda definido el color de las lecturas diastólicas aisladas para 90 mmHg o más.
 Estado
 APROBADA
+Decisión 011
+Nombre
+Definición y precedencia de hipertensión diastólica aislada.
+Descripción
+Se considera hipertensión diastólica aislada cuando la presión sistólica es de 139 mmHg o menos y la presión diastólica es de 90 mmHg o más. En estos casos prevalece la clasificación de presión diastólica aislada sobre los rangos generales de la Decisión 003: diastólica de exactamente 90 mmHg, verde; de 91 a 95 mmHg, amarillo; de 96 mmHg o más, rojo.
+Motivo
+Precisar la condición de hipertensión diastólica aislada y evitar discrepancias entre la clasificación general y las reglas específicas de las Decisiones 009 y 010.
+Impacto
+    • La condición de sistólica de 139 mmHg o menos incluye las lecturas clasificadas como hipertensión diastólica aislada.
+    • Para estas lecturas, las Decisiones 009 y 010 prevalecen sobre la Decisión 003.
+    • Una sistólica de 140 mmHg o más no cumple esta definición de hipertensión diastólica aislada.
+Estado
+APROBADA
+
+Decisión 012
+Nombre
+Ingreso de lecturas con valores enteros.
+Descripción
+Los campos de presión sistólica, presión diastólica y pulso solo aceptarán valores enteros. No se aceptarán valores decimales.
+Motivo
+Mantener un formato de captura simple y coherente con los umbrales aprobados.
+Impacto
+    • La validación rechazará valores decimales en los tres campos.
+    • No se requiere redondeo para la clasificación.
+Estado
+APROBADA
+
+Decisión 013
+Nombre
+Rangos técnicos de entrada para presión arterial.
+Descripción
+La presión sistólica aceptará números enteros de 50 a 250 mmHg, inclusive. La presión diastólica aceptará números enteros de 40 a 150 mmHg, inclusive.
+Motivo
+Definir límites técnicos para validar la captura y evitar entradas fuera de los rangos aprobados para la aplicación.
+Impacto
+    • Se rechazarán valores sistólicos menores de 50 o mayores de 250 mmHg.
+    • Se rechazarán valores diastólicos menores de 40 o mayores de 150 mmHg.
+    • Los límites son de entrada y no modifican los umbrales de clasificación visual.
+Estado
+APROBADA
+
+Decisión 014
+Nombre
+Rango técnico de entrada para pulso.
+Descripción
+El pulso aceptará números enteros de 40 a 200 latidos por minuto, inclusive.
+Motivo
+Definir un límite técnico para validar la captura del pulso.
+Impacto
+    • Se rechazarán valores de pulso menores de 40 o mayores de 200 latidos por minuto.
+    • Este rango es de entrada; el pulso no modifica la clasificación de color (Decisión 004).
+Estado
+APROBADA
+
+Decisión 015
+Nombre
+Longitud máxima de los valores de entrada.
+Descripción
+Los valores de sistólica, diastólica y pulso se introducirán como números enteros de hasta tres cifras. No se aceptarán más de tres dígitos en ningún campo.
+Motivo
+Mantener una captura breve y acotada, acorde con los rangos técnicos definidos.
+Impacto
+    • Cada campo limita la entrada a un máximo de tres cifras.
+    • Se mantienen los rangos aprobados en D013 y D014 y el rechazo de decimales de D012.
+Estado
+APROBADA
+
+Decisión 016
+Nombre
+Unidades de los valores de lectura.
+Descripción
+La presión sistólica y la presión diastólica se expresarán en milímetros de mercurio (mmHg). El pulso se expresará en latidos por minuto.
+Motivo
+Hacer explícitas las unidades de captura y presentación de cada medición.
+Impacto
+    • Mostrar mmHg para sistólica y diastólica.
+    • Mostrar latidos por minuto para pulso.
+Estado
+APROBADA
+
+Decisión 017
+Nombre
+Normalización de ceros iniciales en lecturas.
+Descripción
+Se permitirán ceros iniciales en la captura de sistólica, diastólica y pulso. Al guardar y mostrar el valor, se eliminarán los ceros iniciales no significativos; por ejemplo, 080 se guarda y presenta como 80.
+Motivo
+Facilitar la entrada sin conservar formatos numéricos redundantes.
+Impacto
+    • Los ceros iniciales no cambian el valor numérico validado.
+    • Se mantiene el máximo de tres cifras introducidas y los rangos establecidos.
+Estado
+APROBADA
