@@ -1,6 +1,8 @@
 # tagenda
 
-quiero crear una app que me permita registrar la presion arterial y el pulso en mi telefono, que sea descargable desde un servidor remoto, desarrollado en html, ccs, javascript
+## Objetivo
+Quiero crear una app que me permita registrar la presion arterial y el pulso en mi telefono, que sea descargable desde un servidor remoto, desarrollado en html, ccs, javascript.
+no requiere de validacion médica, ya que el usurio presenta su telefono al médico en la consulta, evita llevar registros manuales.
 
 
 Reglas de diseño.
