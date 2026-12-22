@@ -1,33 +1,36 @@
 # AGENTE.md — Instrucciones para la IA
 
-## Propósito del proyecto
-T/Agenda es una PWA para Android moderno que ayuda a registrar manualmente presión arterial y pulso para que la persona pueda revisar sus lecturas con su profesional de salud. La app no diagnostica ni sustituye atención médica.
+## Propósito
+T/Agenda es una PWA para Android moderno que permite a una persona registrar manualmente su presión arterial y pulso, y revisar el historial para compartirlo en una consulta. La app no diagnostica ni sustituye atención médica.
 
-## Reglas de producto
-- Mantén la experiencia extremadamente sencilla: pocos pasos, botones grandes, texto legible y alto contraste.
+## Producto y alcance
+- Mantén la experiencia sencilla: pocos pasos, botones grandes, texto legible y alto contraste.
 - Registra manualmente sistólica, diastólica y pulso. Asigna fecha y hora automáticamente al guardar.
 - Permite corregir y eliminar lecturas existentes; pide confirmación antes de eliminar.
-- Guarda los datos cifrados únicamente en el dispositivo. No agregues cuentas, sincronización, backend ni exportación sin autorización explícita.
-- Usa un PIN numérico de cuatro dígitos, con teclado grande. Solicítalo al abrir y tras cinco minutos de inactividad. La biometría es opcional, solo si está disponible y verificada en el dispositivo; el PIN debe seguir siendo una alternativa.
+- La app es para uso local en el dispositivo del paciente. No implementes acceso remoto para profesionales, cuentas, servidor de datos, sincronización ni exportación.
+- Guarda las lecturas cifradas en el dispositivo. Usa mecanismos criptográficos estándar y APIs seguras; no inventes algoritmos ni guardes el PIN en texto plano.
+- Usa un PIN numérico de cuatro dígitos y teclado grande. Pídelo al abrir y tras cinco minutos de inactividad. La biometría es opcional, solo si está disponible y se verifica su compatibilidad en el dispositivo; el PIN debe seguir siendo una alternativa.
 - Tras cinco intentos fallidos, bloquea el acceso durante treinta segundos.
-- Si se olvida el PIN, el reinicio debe advertir claramente que borrará permanentemente las lecturas locales y requerir confirmación.
-- El pulso no modifica el estado de color. El estado rojo debe decir “Requiere revisión médica”; no lo presentes como diagnóstico ni como alerta de urgencia.
+- Si se olvida el PIN, explica que reiniciar borrará permanentemente las lecturas locales y exige confirmación antes de hacerlo. No ofrezcas recuperación, sincronización ni exportación.
+- El pulso no modifica el estado de color. El rojo muestra “Requiere revisión médica”; nunca lo presentes como diagnóstico ni como alerta de urgencia.
 - Comunica cada estado con texto o icono además del color.
-- Sigue la identidad acordada: nombre T/Agenda, estilo limpio y sereno, azul oscuro para navegación, turquesa para acciones y verde/amarillo/rojo para estados. El icono propuesto combina una “T” con una línea de pulso, sin cruz médica.
+- Sigue la identidad acordada: nombre T/Agenda; estilo limpio y sereno; azul oscuro para navegación; turquesa para acciones; verde, amarillo y rojo para estados. El icono combina una “T” con una línea de pulso, sin cruz médica.
+
+## Reglas de clasificación aprobadas
+- Para presión sistólica y diastólica elevadas conjuntamente, aplica los rangos de la Decisión 003 de `MEMORIA-PROYECTO.md`.
+- Para hipertensión sistólica aislada, con diastólica menor de 90 mmHg: sistólica 140–159 mmHg es amarilla; 160 mmHg o más es roja (Decisión 005).
+- Para hipertensión diastólica aislada: diastólica exactamente 90 mmHg es verde; 91–95 mmHg es amarilla; 96 mmHg o más es roja (Decisiones 009 y 010).
+- No conviertas colores en diagnósticos ni recomendaciones de tratamiento. Si encuentras un caso límite que no esté cubierto claramente, no inventes una regla: consulta `MEMORIA-PROYECTO.md` y pide aclaración.
 
 ## Seguridad y privacidad
 - No envíes lecturas ni PIN fuera del dispositivo. No registres datos médicos o credenciales en logs, analítica o telemetría.
-- Usa mecanismos criptográficos estándar y APIs seguras de la plataforma; nunca inventes algoritmos de cifrado ni almacenes el PIN en texto plano.
-- No afirmes que la app o una función biométrica es segura o compatible sin verificarlo en los navegadores Android objetivo.
+- No afirmes que la app o la biometría son seguras o compatibles sin verificarlo en los navegadores Android objetivo.
 - Explica con claridad las consecuencias irreversibles, especialmente el borrado de datos al restablecer el PIN.
 
 ## Reglas de implementación
-- Respeta el stack y los patrones que ya existan en el repositorio. Antes de añadir dependencias, comprueba si hacen falta y solicita autorización cuando corresponda.
+- Respeta el stack y los patrones que existan en el repositorio. Antes de añadir dependencias, comprueba si hacen falta.
 - Mantén la compatibilidad con Android moderno y la instalación como PWA; no amplíes el alcance a iOS o escritorio sin autorización.
 - Valida entradas numéricas y evita guardar lecturas incompletas o inválidas. Muestra errores claros y accesibles.
 - Añade o actualiza pruebas para los comportamientos que cambies y ejecuta las comprobaciones pertinentes.
-- Actualiza `MEMORIA-PROYECTO.md` con una nueva decisión numerada solo cuando el usuario apruebe una decisión de producto. No reescribas decisiones históricas.
-- Si una regla aquí contradice una decisión posterior aprobada por el usuario, sigue la decisión posterior y actualiza este archivo para mantenerlo coherente.
-
-## Decisión pendiente: umbrales de presión
-Las decisiones 003 y 005 de `MEMORIA-PROYECTO.md` discrepan sobre el color para ciertos valores de presión sistólica aislada. No elijas, cambies ni codifiques umbrales médicos hasta que el usuario apruebe una única tabla coherente. No presentes los colores como diagnóstico.
+- Registra en `MEMORIA-PROYECTO.md` las nuevas decisiones de producto aprobadas por el usuario, con el siguiente número disponible y sin reescribir decisiones históricas.
+- Si este archivo contradice una decisión posterior aprobada, prevalece la decisión posterior y actualiza las instrucciones para mantenerlas coherentes.
