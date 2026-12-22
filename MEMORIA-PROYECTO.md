@@ -117,3 +117,17 @@ Impacto
     • Esta decisión sustituye la opción de conservar o exportar datos al restablecer el acceso mencionada en el impacto de la Decisión 006.
 Estado
 APROBADA
+
+Decisión 009
+Nombre
+Clasificación por color de hipertensión diastólica aislada.
+Descripción
+Cuando una lectura corresponda a hipertensión diastólica aislada, la etiqueta será amarilla si la presión diastólica es de 91 a 95 mmHg, y roja si es de 96 mmHg o más.
+Motivo
+Distinguir visualmente la hipertensión diastólica aislada de las lecturas en que se elevan conjuntamente las presiones sistólica y diastólica.
+Impacto
+    • La presión diastólica de 91–95 mmHg corresponde a amarillo en hipertensión diastólica aislada.
+    • La presión diastólica de 96 mmHg o más corresponde a rojo en hipertensión diastólica aislada.
+    • El estado rojo solo mostrará “Requiere revisión médica”; no constituye diagnóstico ni alerta de urgencia.
+Estado
+APROBADA
