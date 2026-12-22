@@ -88,3 +88,31 @@ Impacto
     • El PIN protege el acceso local, pero no reemplaza el cifrado ni el respaldo seguro.
 Estado
 APROBADA
+
+Decisión 007
+Nombre
+Identidad visual y textos de T/Agenda.
+Descripción
+La PWA se llamará T/Agenda. Tendrá una interfaz limpia y serena, con botones grandes, cifras destacadas y sin alarmas sonoras. El icono combinará una letra “T” sencilla con una línea de pulso dentro de un cuadrado redondeado, sin cruz médica. La navegación usará azul oscuro y las acciones principales turquesa; verde, amarillo y rojo se reservarán para los estados. Cada estado se comunicará también con texto o icono, no solo mediante el color. Los textos propuestos incluyen “Registrar lectura”, “Guardar”, “Editar lectura” y “¿Eliminar esta lectura? Esta acción no se puede deshacer”. El estado rojo mostrará “Requiere revisión médica”, sin sugerir urgencia.
+Motivo
+Hacer la aplicación reconocible, accesible y fácil de usar, evitando una apariencia o lenguaje que sugiera diagnóstico médico.
+Impacto
+    • La identidad y el estilo visual se aplicarán de forma consistente en la PWA y su icono.
+    • El significado de los estados será comprensible sin depender únicamente de la percepción del color.
+    • La confirmación de eliminación dejará clara la consecuencia irreversible.
+Estado
+APROBADA
+
+Decisión 008
+Nombre
+Borrado local de datos al olvidar el PIN.
+Descripción
+Si el usuario olvida el PIN, podrá reiniciar la aplicación y configurarla de nuevo, pero el proceso borrará permanentemente las lecturas almacenadas en el dispositivo. No habrá sincronización, exportación ni recuperación de las lecturas. El reinicio y borrado requerirán una confirmación clara.
+Motivo
+Mantener la privacidad de los datos cifrados en el dispositivo sin introducir cuentas, claves de recuperación o servicios externos.
+Impacto
+    • Olvidar el PIN implica perder las lecturas guardadas.
+    • El usuario recibirá una advertencia explícita antes de confirmar el borrado.
+    • Esta decisión sustituye la opción de conservar o exportar datos al restablecer el acceso mencionada en el impacto de la Decisión 006.
+Estado
+APROBADA
