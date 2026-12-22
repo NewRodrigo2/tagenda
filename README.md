@@ -1,46 +1,36 @@
-# tagenda
+# T/Agenda
 
-## Objetivo
-Crear una app que permita registrar la presion arterial y el pulso en un telefono, que sea descargable desde un servidor remoto, desarrollado en html, ccs, javascript.
-no requiere de validacion médica, ya que el usurio presenta su telefono al médico en la consulta, evita llevar registros manuales.
+PWA para que una persona registre manualmente sus lecturas de presión arterial y pulso, y pueda consultarlas durante una cita médica. La aplicación no diagnostica ni sustituye la atención de profesionales de salud.
 
+## Alcance
+- Diseñada para Android moderno e instalable como PWA.
+- Captura manual para funcionar con cualquier tensiómetro, sin Bluetooth.
+- Registro de sistólica, diastólica y pulso; fecha y hora se asignan automáticamente al guardar.
+- Historial de lecturas, con opciones para corregirlas o eliminarlas mediante confirmación.
+- Datos cifrados y almacenados únicamente en el dispositivo: no hay cuentas, sincronización, acceso médico remoto ni exportación.
+- Acceso con PIN numérico de cuatro dígitos; biometría opcional si el dispositivo la admite.
 
-Reglas de diseño.
-- Simplicidad extrema, pocos clics.
-- Registro en menos de 15 segundos.
-- Botones grandes.
-- Texto grande.
-- Alto contraste.
-- No depender de Bluetooth.
-- Funcionar con cualquier tensiómetro.
+## Experiencia
+La interfaz prioriza pocos pasos, botones grandes, texto legible y alto contraste. Usa azul oscuro para navegación, turquesa para acciones principales y verde, amarillo y rojo para los estados. Cada estado se acompaña con texto o icono, no solo con color.
 
-Datos mínimos:
-- Fecha
-- Hora
-- Sistólica
-- Diastólica
-- Pulso
-Estados:
-- Verde
-- Amarillo
-- Rojo
-MVP:
-- Login
-- Registro de lecturas
-- Historial
-- Gráficas
-- Dashboard médico
-- Alertas visuales
+La aplicación está pensada para registrar una lectura en menos de 15 segundos.
 
-No incluye:
-- IA
-- Bluetooth
-- Chat
-- Videollamadas
-- PDFs automáticos
+## Estados visuales
+Los rangos aprobados se aplican según las Decisiones 003, 005, 009 y 010 de [`MEMORIA-PROYECTO.md`](MEMORIA-PROYECTO.md):
 
-Estados visuales
-- Verde: Control adecuado.
-- Amarillo: Precaución.
-- Rojo: Posible riesgo.
-- Los valores exactos serán configurables por el medico.
+- Presión sistólica y diastólica elevadas conjuntamente: clasificación según la Decisión 003.
+- Hipertensión sistólica aislada, con diastólica menor de 90 mmHg: sistólica 140–159 mmHg, amarillo; 160 mmHg o más, rojo.
+- Hipertensión diastólica aislada: diastólica de 90 mmHg, verde; 91–95 mmHg, amarillo; 96 mmHg o más, rojo.
+
+El estado rojo muestra **“Requiere revisión médica”**. Los colores son una referencia visual, no un diagnóstico ni una alerta de urgencia. El pulso no modifica la clasificación.
+
+## Privacidad y PIN
+El PIN se solicita al abrir la aplicación y después de cinco minutos sin uso. Tras cinco intentos fallidos, el acceso se bloquea durante treinta segundos. Si se olvida el PIN, reiniciar la aplicación borra permanentemente las lecturas locales; no existe recuperación ni copia externa. El reinicio requiere confirmación.
+
+## No incluido
+- Diagnóstico o recomendaciones de tratamiento.
+- Bluetooth, chat, videollamadas o alertas de urgencia.
+- Cuentas, sincronización, panel médico remoto o exportación de datos.
+
+## Tecnología
+Frontend con HTML, CSS y JavaScript; PWA instalable y utilizable localmente. Los detalles de implementación del almacenamiento cifrado y compatibilidad se documentarán y verificarán durante el desarrollo.
