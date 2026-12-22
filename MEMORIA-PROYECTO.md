@@ -131,3 +131,16 @@ Impacto
     • El estado rojo solo mostrará “Requiere revisión médica”; no constituye diagnóstico ni alerta de urgencia.
 Estado
 APROBADA
+
+Decisión 010
+Nombre
+Clasificación de presión diastólica aislada de 90 mmHg.
+Descripción
+Cuando una lectura corresponda a hipertensión diastólica aislada y la presión diastólica sea exactamente 90 mmHg, la etiqueta será verde.
+Motivo
+Completar el umbral entre las lecturas con presión diastólica de hasta 90 mmHg y las que reciben una etiqueta amarilla desde 91 mmHg.
+Impacto
+    • La presión diastólica aislada de 90 mmHg se mostrará en verde.
+    • Junto con la Decisión 009, queda definido el color de las lecturas diastólicas aisladas para 90 mmHg o más.
+Estado
+APROBADA
