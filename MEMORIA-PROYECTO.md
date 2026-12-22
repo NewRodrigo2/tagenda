@@ -67,7 +67,8 @@ Decisión 005
 Nombre
 Clasificación por color de hipertensión sistólica aislada.
 Descripción
-La presión diastólica se mantiene por debajo de 90 mmHg, y al mismo tiempo la sistólica de 140–159 mmHg es amarillo y la sistólica de 160 mmHg o más es rojo.
+La hipertensión sistólica aislada se define cuando la presión diastólica se mantiene por debajo de 90 mmHg, y al mismo tiempo la sistólica de 140–159 mmHg la etiqueta es amarillo.
+cuando en hipertensión sistólica aislada la diastólica se mantiene por debajo de 90 mmHg y sistólica de 160 mmHg o más la etiqueta es rojo.
 Motivo
 Aplicar el grado sistólico para distinguir la prioridad visual cuando la diastólica es <90 mmHg.
 Estado
