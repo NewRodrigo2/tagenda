@@ -16,7 +16,8 @@
 
 - [x] **B1. Rangos técnicos de presión y pulso.** D013 resuelve sistólica (50–250 mmHg) y diastólica (40–150 mmHg); D014 resuelve pulso (40–200 latidos por minuto), todos inclusivos.
 - [x] **B2. Formatos de entrada.** D012/D015 resuelven enteros con máximo de tres cifras; D016 fija mmHg para presión y latidos por minuto para pulso; D017 permite y normaliza ceros iniciales.
-- [ ] **B3. Valores extremos o improbables:** decidir si se rechazan, se advierten o se aceptan, y definir sus mensajes. No inferir límites clínicos.
+- [ ] **B3. Valores extremos o improbables:** decidir si se rechazan, se advierten o se aceptan, y definir sus mensajes. No inferir límites clínicos. 
+## deben rechazarse los valores extremos o improbables, a PESAR QUE SE TIENE EN LA IMPLEMENTACION VALORES MINIMOS Y MAXIMOS LOS CUALES SI SON POSIBLES. 
 - [ ] **B4. Errores de validación:** texto exacto, ubicación y comportamiento accesible.
 
 ## C. Accesibilidad y criterios medibles — DOC-002
@@ -54,9 +55,83 @@
 
 Anotar aquí fecha, identificador del pendiente, decisión elegida y cualquier condición. Si se pospone, indicar responsable o evidencia que falta; no convertir una opción provisional en regla aprobada.
 
+FECHA: 22/12/2026
+# RESPUESTA B4
+
+Texto exacto de error (claros, sin tecnicismos ni diagnóstico):
+Campo incompleto/vacío: "Ingresa un valor entero para continuar."
+Decimales o caracteres no válidos: "Solo se admiten números enteros, sin decimales."
+Más de tres dígitos: "Escribe hasta tres cifras."
+Fuera de rango (con unidades de D016):
+Sistólica: "La presión sistólica debe estar entre 50 y 250 mmHg."
+Diastólica: "La presión diastólica debe estar entre 40 y 150 mmHg."
+Pulso: "El pulso debe estar entre 40 y 200 latidos por minuto."
+Ubicación: Debajo del campo afectado (y un resumen breve arriba del formulario solo si hay más de un error al intentar guardar), manteniendo visible la etiqueta y la unidad (mmHg o latidos por minuto). No guardar el registro inválido.
+Comportamiento accesible: Asociar el mensaje al <input> con aria-describedby, marcar aria-invalid="true", anunciar el error con role="alert" o aria-live="assertive" al enviar, conservar lo que el usuario ya tecleó (tras normalizar ceros iniciales al guardar/mostrar) y mover el foco al primer campo con error.
 
 
+## RESPUESTAS c1 -C4
 
+Para **T/Agenda** —con enfoque en personas mayores, botones grandes, alto contraste, PIN de 4 dígitos, semántica azul oscuro/turquesa y estados verde/amarillo/rojo con texto o icono adicional—, **umbrales medibles, compatibilidad con el escalado del sistema Android y pruebas en consulta real**.
+
+* **C1. Tamaños mínimos de texto y controles táctiles**
+* **Decisión:** Texto base mínimo de **18 px** (o `1.125rem` / escalable con `rem` para respetar el tamaño de fuente del sistema Android), lecturas de presión/pulso en **28–36 px** con `font-variant-numeric: tabular-nums`, y controles táctiles de al menos **56 × 56 dp/px** (con **≥12 px** de separación entre acciones destructivas como eliminar y guardar). El teclado del PIN debe tener teclas amplias de borde a borde sin encoger el campo activo.
+* **Limitación:** Verificar que fuentes grandes no rompan el encuadre en pantallas compactas de Android sin desbordamiento horizontal ni ocultamiento de botones.
+
+* **C2. Objetivo de contraste y estándar de referencia**
+* **Decisión:** Adoptar **WCAG 2.1/2.2 nivel AA** como piso obligatorio: relación **≥4.5:1** para texto normal y **≥3:1** para texto grande (≥18 pt / ≥24 px o ≥14 pt negrita), bordes de campos, iconos de estado y foco visible. Mantener la paleta acordada (azul oscuro para navegación, turquesa para acciones, verde/amarillo/rojo para estados) ajustando tonos si hace falta para no depender solo del color.
+* **Comunicación:** Registrar en `DOC-002.md` los pares cromáticos validados (incluyendo estados deshabilitados y etiquetas de texto/icono como “Requiere revisión médica”).
+
+* **C3. Comportamiento de foco, teclado y lector de pantalla**
+* **Decisión:** Orden de tabulación/foco lógico y visible (`outline` de alto contraste), `inputmode="numeric"` o teclado propio accesible para enteros sin decimales (normalizando `080 → 80`), mensajes de error en regiones vivas (`aria-live="polite"`/`assertive"`) asociados al campo con `aria-describedby`, y **foco atrapado + retorno al disparador** en diálogos de confirmación (eliminar lectura, reiniciar PIN por olvido) y bloqueo de 30 segundos.
+* **Verificación:** Validar etiquetas de historial (fecha/hora, sistólica, diastólica, pulso y estado textual) con TalkBack en Chrome/PWA Android.
+
+* **C4. Método de evaluación con usuarios y condiciones para verificar la meta de captura**
+* **Decisión:** Medir el tiempo de captura en **menos de 15 segundos** desde la pantalla de registro lista (con la app ya desbloqueada; el desbloqueo por PIN o inactividad se mide aparte) hasta guardar una lectura válida, usando una muestra que incluya **personas mayores** (con y sin gafas, y en condiciones de iluminación de consulta/hogar).
+* **Criterio de aceptación:** Registrar mediana y percentil 90 del tiempo, tasa de errores de validación (fuera de 50–250 / 40–150 / 40–200 o decimales) y completitud sin ayuda en tareas de registrar, corregir y eliminar con confirmación.
+
+## RESPUESTAS D1 -D9 
+
+* **D1. Modelo de amenazas y nivel de protección esperado**
+* **Decisión:** Cubrir exposición casual en pantalla/consulta y lectura accidental del almacenamiento en reposo con la app bloqueada; **no** cubrir un atacante con acceso físico/forense prolongado al dispositivo ni compromiso del sistema operativo.
+* **Comunicación:** Documentar en `DOC-003.md` y en la pantalla de información que es protección local para uso cotidiano, no seguridad de grado forense ni diagnóstico médico.
+
+* **D2. Diseño criptográfico**
+* **Decisión:** **KDF:** PBKDF2-HMAC-SHA256 con parámetros calibrados en Android objetivo (sin congelar el hilo al abrir/desbloquear); **Sal:** aleatoria por bóveda/registro; **Cifrado autenticado:** AES-GCM (con IV/nonce único por operación); **Formato:** sobre versionado (`v`, `kdf`, `params`, `salt`, `iv`, `ct`).
+* **Gestión/rotación:** Clave de sesión solo en memoria (se limpia al bloquear o tras 5 min de inactividad); al cambiar PIN, re-envolver la clave de bóveda (DEK) sin perder lecturas; al olvidar PIN, borrado irreversible tras confirmación.
+
+* **D3. PIN frente a ataques offline**
+* **Decisión:** Aceptar explícitamente que un PIN de 4 dígitos tiene baja entropía (10,000 combinaciones) y no resiste ataques offline exhaustivos si alguien extrae la bóveda/claves.
+* **Mitigación:** Combinar derivación con material local en el dispositivo (cuando aplique), exigir bloqueo por intentos en la interfaz y prohibir logs/telemetría de PIN o lecturas.
+
+* **D4. Bloqueo de intentos**
+* **Decisión:** Persistir en almacenamiento local el contador de fallos y el sello/marca de bloqueo de **30 segundos tras 5 intentos** para que cerrar o reiniciar la PWA no resetee el conteo.
+* **Limitación:** Documentar que un usuario con acceso a herramientas de desarrollo o al reloj del sistema puede alterar `localStorage`/`IndexedDB` o adelantar/atrasar la hora; el bloqueo en cliente es disuasorio, no criptográfico.
+
+* **D5. Biometría**
+* **Decisión:** Queda **fuera del lanzamiento (NO IMPLEMENTAR)** hasta superar una prueba formal de viabilidad en los dispositivos y navegadores Android objetivo; el PIN numérico de 4 dígitos sigue siendo el único mecanismo de desbloqueo en esta etapa.
+* **Comunicación:** Indicar en `DOC-003.md` y en la interfaz que el acceso biométrico no está habilitado en la versión actual, evitando prometer compatibilidad o seguridad no verificada.
+
+* **D6. Persistencia web**
+* **Decisión:** Cachear únicamente el *app shell* y recursos estáticos necesarios para funcionar offline; **nunca** guardar PIN, claves derivadas ni lecturas en texto plano dentro de caché, URLs, `console.log` o analítica.
+* **Actualización:** Estrategia controlada de versión de caché con activación limpia para no mezclar scripts viejos con la lógica de descifrado.
+
+* **D7. Datos y versiones**
+* **Decisión:** Esquema de `IndexedDB` con versión explícita y funciones de migración idempotentes (por ejemplo, migrando sobres cifrados de `v1` a `v2` sin reescribir a texto plano).
+* **Recuperación:** Si un registro falla la autenticación GCM o queda truncado por corte de energía, aislarlo/marcarlo como corrupto con aviso claro en lugar de tumbar todo el historial.
+
+* **D8. Desalojo y borrado**
+* **Decisión:** Detectar bóveda ausente o vaciada por presión de almacenamiento del navegador y mostrar un mensaje neutro explicando que los datos locales ya no están disponibles (sin ofrecer recuperación ni sincronización).
+* **Reinicio por olvido de PIN:** Exigir confirmación explícita de pérdida permanente y borrar stores de `IndexedDB`, metadatos de bloqueo y claves en memoria.
+
+* **D9. Verificación de seguridad**
+* **Decisión:** Antes de declarar seguridad o compatibilidad, ejecutar pruebas automatizadas (validación de rangos, bloqueo 5/30 s, rechazo ante alteración GCM, migraciones) y pruebas manuales en los navegadores/dispositivos Android objetivo (incluyendo ciclo de vida, inactividad de 5 min y reinicio de bóveda).
+
+* E1. Zona horaria y cambios del reloj del dispositivo
+
+Decisión: Al guardar cada lectura, registrar timestamp_utc (instante en UTC) y, si es útil para auditoría local, conservar tz_offset_min o zona IANA de referencia; al mostrar el historial en consulta, formatear siempre a la zona horaria vigente del teléfono. No bloquear el guardado por cambios de reloj ni alterar retroactivamente registros ya cifrados.
+
+Limitación: Sin reloj externo ni sincronización, un ajuste manual del reloj del dispositivo puede desplazar el orden visual de las lecturas o afectar la medición local del bloqueo de 30 segundos (coherente con D4); documentarlo en DOC-003.md / DOC-004.md en lugar de inventar correcciones automáticas.
 
 
 
