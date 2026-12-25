@@ -268,7 +268,7 @@
       date.textContent = formatDate(reading.timestampUtc);
       const badge = document.createElement('span');
       badge.className = `status-pill status-${status.code}`;
-      badge.textContent = status.label;
+      badge.textContent = `Estado → ${status.label}`;
       const summary = document.createElement('span');
       summary.className = 'reading-row-summary';
       summary.textContent = `${reading.systolic}/${reading.diastolic} mmHg · Pulso ${reading.pulse} lpm`;
@@ -515,7 +515,7 @@
         : classify(reading.systolic, reading.diastolic);
     const statusElement = $('reading-detail-status');
     statusElement.className = `status-pill status-${status.code}`;
-    statusElement.textContent = status.label;
+    statusElement.textContent = `Estado → ${status.label}`;
     detailDialog.showModal();
     $('reading-detail-title').focus();
   }
