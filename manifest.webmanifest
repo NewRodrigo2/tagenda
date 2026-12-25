@@ -1,0 +1,19 @@
+{
+  "name": "T/Agenda — seguimiento personal",
+  "short_name": "T/Agenda",
+  "description": "Registro local de presión arterial y pulso.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#132b45",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

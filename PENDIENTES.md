@@ -10,44 +10,47 @@
 - [x] **A4. Resolver presión sistólica extrema con diastólica baja.** D005 resuelve 180/79 como rojo por hipertensión sistólica aislada.
 
 - [x] **A6. Definir si se aceptan valores decimales.** D012 establece que no se aceptan; los tres valores deben ser enteros.
-- [ ] **A7. Completar y aprobar la matriz exhaustiva** de casos y resultados esperados antes de implementar la clasificación.
+- [x] **A7. Completar la matriz.** D023 aprueba dejar sin clasificación los cruces que no coinciden con D003, D005, D011 o D019; ver `MATRIZ-EXAHUSTIVA.md`.
 
 ## B. Entrada de lecturas — bloquea validación de DOC-002
 
 - [x] **B1. Rangos técnicos de presión y pulso.** D013 resuelve sistólica (50–250 mmHg) y diastólica (40–150 mmHg); D014 resuelve pulso (40–200 latidos por minuto), todos inclusivos.
 - [x] **B2. Formatos de entrada.** D012/D015 resuelven enteros con máximo de tres cifras; D016 fija mmHg para presión y latidos por minuto para pulso; D017 permite y normaliza ceros iniciales.
-- [ ] **B3. Valores extremos o improbables:** decidir si se rechazan, se advierten o se aceptan, y definir sus mensajes. No inferir límites clínicos. 
-## deben rechazarse los valores extremos o improbables, a PESAR QUE SE TIENE EN LA IMPLEMENTACION VALORES MINIMOS Y MAXIMOS LOS CUALES SI SON POSIBLES. 
-- [ ] **B4. Errores de validación:** texto exacto, ubicación y comportamiento accesible.
+- [x] **B3. Valores fuera de rango:** D023 y D029 resuelven rechazar valores fuera de los límites técnicos y también lecturas con diastólica igual o mayor que sistólica; no se aplican otros filtros de plausibilidad.
+## B3 — respuesta final del propietario
+Se rechazan valores fuera de los límites técnicos y lecturas con diastólica igual o mayor que sistólica. El resto de los valores dentro de rango se aceptan sin otros filtros internos (D023, D029).
+- [x] **B4. Errores de validación:** texto exacto, ubicación y comportamiento accesible.
 
 ## C. Accesibilidad y criterios medibles — DOC-002
 
-- [ ] **C1. Tamaños mínimos** de texto y controles táctiles.
-- [ ] **C2. Objetivo de contraste** y estándar de referencia, si se adopta alguno.
-- [ ] **C3. Comportamiento de foco, teclado y lector de pantalla** para formularios, errores, historial y diálogos de confirmación.
-- [ ] **C4. Método de evaluación** con usuarios y condiciones para verificar la meta de captura en menos de 15 segundos.
+- [x] **C1. Tamaños mínimos** de texto y controles táctiles.
+- [x] **C2. Objetivo de contraste** y estándar de referencia, si se adopta alguno.
+- [x] **C3. Comportamiento de foco, teclado y lector de pantalla** para formularios, errores, historial y diálogos de confirmación.
+- [x] **C4. Método de evaluación** con usuarios y condiciones para verificar la meta de captura en menos de 15 segundos.
 
 ## D. Seguridad y almacenamiento — bloquea diseño técnico de DOC-003
 
-- [ ] **D1. Modelo de amenazas y nivel de protección esperado:** confirmar los escenarios que el producto pretende cubrir y las limitaciones que se comunicarán.
-- [ ] **D2. Diseño criptográfico:** seleccionar KDF, parámetros calibrados, sal, cifrado autenticado, formato de datos y estrategia de gestión/rotación de claves tras evaluación técnica en navegadores Android objetivo.
-- [ ] **D3. PIN frente a ataques offline:** definir qué protección adicional se espera y aceptar/documentar que un PIN de cuatro cifras conserva baja entropía.
-- [ ] **D4. Bloqueo de intentos:** decidir qué persiste al cerrar o reiniciar navegador/app y documentar manipulación posible del reloj y almacenamiento local.
-- [ ] **D5. Biometría:** decidir si queda fuera del lanzamiento hasta superar prueba de viabilidad en dispositivos y navegadores objetivo. El PIN debe seguir siendo alternativa.
-- [ ] **D6. Persistencia web:** estrategia de caché del Service Worker, actualización de recursos y tratamiento de secretos.
-- [ ] **D7. Datos y versiones:** migraciones de IndexedDB, compatibilidad de esquemas y recuperación ante interrupciones o corrupción.
-- [ ] **D8. Desalojo y borrado:** comportamiento y mensajes cuando el navegador/sistema elimina almacenamiento; borrado de datos y claves al reiniciar.
-- [ ] **D9. Verificación de seguridad:** pruebas y revisión necesarias antes de hacer afirmaciones de seguridad.
+- [x] **D1. Modelo de amenazas y nivel de protección esperado:** confirmar los escenarios que el producto pretende cubrir y las limitaciones que se comunicarán.
+- [x] **D2. Diseño criptográfico:** seleccionar KDF, parámetros calibrados, sal, cifrado autenticado, formato de datos y estrategia de gestión/rotación de claves tras evaluación técnica en navegadores Android objetivo.
+- [x] **D3. PIN frente a ataques offline:** definir qué protección adicional se espera y aceptar/documentar que un PIN de cuatro cifras conserva baja entropía.
+- [x] **D4. Bloqueo de intentos:** decidir qué persiste al cerrar o reiniciar navegador/app y documentar manipulación posible del reloj y almacenamiento local.
+- [x] **D5. Biometría:** decidir si queda fuera del lanzamiento hasta superar prueba de viabilidad en dispositivos y navegadores objetivo. El PIN debe seguir siendo alternativa.
+- [x] **D6. Persistencia web:** estrategia de caché del Service Worker, actualización de recursos y tratamiento de secretos.
+- [x] **D7. Datos y versiones:** migraciones de IndexedDB, compatibilidad de esquemas y recuperación ante interrupciones o corrupción.
+- [x] **D8. Desalojo y borrado:** comportamiento y mensajes cuando el navegador/sistema elimina almacenamiento; borrado de datos y claves al reiniciar.
+- [x] **D9. Verificación de seguridad:** pruebas y revisión necesarias antes de hacer afirmaciones de seguridad.
 
 ## E. Fechas e historial — DOC-002/DOC-003
 
-- [ ] **E1. Zona horaria y cambios del reloj del dispositivo:** definir cómo se guarda y presenta la fecha/hora de cada lectura, incluidos cambios de zona horaria o de reloj.
+- [x] **E1. Zona horaria y cambios del reloj del dispositivo:** definir cómo se guarda y presenta la fecha/hora de cada lectura, incluidos cambios de zona horaria o de reloj.
+
+**Aplazado a una actualización posterior (D027):** detectar teléfonos más lentos que el Galaxy A51 y mostrar avisos o adaptar su comportamiento. La primera versión usa el parámetro fijo de D026.
 
 ## F. Orden de trabajo
 
-1. Aprobar la matriz de DOC-004 y resolver los casos aún abiertos.
-2. Resolver B1–B4 y C1–C4 para cerrar la especificación funcional.
-3. Resolver D1–D9 y E1 para completar el diseño de seguridad y persistencia.
+1. Implementar la salida sin clasificación para los cruces aprobados por D023.
+2. B1–B4 y C1–C4 están documentados; aplicar la validación y el criterio de mediana de DOC-002.
+3. Usar el parámetro PBKDF2 fijo de D026 para el A51 de referencia y ejecutar las comprobaciones D9 antes de hacer afirmaciones de seguridad.
 4. Registrar decisiones aprobadas en la memoria, actualizar documentos y revisar su coherencia.
 5. Comenzar implementación solo con las reglas funcionales bloqueantes aprobadas y las decisiones de seguridad necesarias para el diseño elegido.
 
@@ -136,3 +139,17 @@ Limitación: Sin reloj externo ni sincronización, un ajuste manual del reloj de
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+## Decisiones añadidas durante la implementación
+- [x] **D028.** Rechazar lecturas con diastólica mayor que sistólica. Sustituida en lo relativo a la igualdad por D029.
+- [x] **D029.** Rechazar lecturas con diastólica igual o mayor que sistólica. Aplicado en captura y edición; registros anteriores incompatibles se conservan marcados como no válidos.

@@ -16,9 +16,9 @@ La interfaz prioriza pocos pasos, botones grandes, texto legible y alto contrast
 La aplicación está pensada para registrar una lectura en menos de 15 segundos.
 
 ## Estados visuales
-Los rangos aprobados se aplican según las Decisiones 003, 005, 009 y 010 de [`MEMORIA-PROYECTO.md`](MEMORIA-PROYECTO.md):
+Los rangos aprobados se aplican según las Decisiones 003, 005, 009–011 y 018–019 de [`MEMORIA-PROYECTO.md`](MEMORIA-PROYECTO.md):
 
-- Presión sistólica y diastólica elevadas conjuntamente: clasificación según la Decisión 003.
+- Aplicar los pares conjuntivos de D003 según D018. Cuando sistólica ≥140 y diastólica ≥90, el estado es rojo (D019), salvo que una regla aislada aplique. Los cruces restantes sin regla aprobada quedan pendientes.
 - Hipertensión sistólica aislada, con diastólica menor de 90 mmHg: sistólica 140–159 mmHg, amarillo; 160 mmHg o más, rojo.
 - Hipertensión diastólica aislada (sistólica ≤139 mmHg y diastólica ≥90 mmHg): diastólica de 90 mmHg, verde; 91–95 mmHg, amarillo; 96 mmHg o más, rojo (Decisiones 009–011).
 
@@ -43,4 +43,12 @@ Frontend con HTML, CSS y JavaScript; PWA instalable y utilizable localmente. Los
 - [Memoria histórica](MEMORIA-PROYECTO.md)
 
 
+
+
+
+
+## Implementación inicial
+La primera PWA está implementada con HTML, CSS y JavaScript sin dependencias externas. Incluye PIN, lecturas cifradas locales, captura, edición, eliminación, historial y funcionamiento offline mediante Service Worker cuando se sirve desde un origen seguro.
+
+Para verla en un navegador de escritorio desde esta carpeta, inicia un servidor estático local (por ejemplo, `node dev-server.cjs`) y abre `http://localhost:8000`. Para instalarla en Android y usarla offline hace falta servirla desde HTTPS; todavía no se ha publicado.
 

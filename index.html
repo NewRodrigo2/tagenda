@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132b45">
+  <meta name="description" content="Registro local de presión arterial y pulso.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>T/Agenda — seguimiento personal</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="T/Agenda, inicio">
+      <img src="icon.svg" alt="" width="42" height="42">
+      <span>T/Agenda</span>
+    </a>
+    <span id="connection-status" class="connection-status">Uso local</span>
+  </header>
+
+  <main id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+    <section class="auth-card">
+      <p class="eyebrow">Seguimiento personal</p>
+      <h1 id="auth-title">Desbloquea tus lecturas</h1>
+      <p id="auth-help" class="muted">Escribe tu PIN de cuatro dígitos.</p>
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="pin">PIN de cuatro dígitos</label>
+          <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" aria-describedby="pin-error" required>
+          <p id="pin-error" class="field-error" aria-live="assertive"></p>
+        </div>
+        <div id="confirm-pin-wrap" class="field" hidden>
+          <label for="pin-confirm">Confirma el PIN</label>
+          <input id="pin-confirm" name="pin-confirm" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" aria-describedby="pin-confirm-error">
+          <p id="pin-confirm-error" class="field-error" aria-live="assertive"></p>
+        </div>
+        <button id="auth-submit" class="button button-primary" type="submit">Desbloquear</button>
+      </form>
+      <button id="forgot-pin" class="button button-link" type="button">Olvidé mi PIN</button>
+      <p id="auth-summary" class="form-summary" role="alert" hidden></p>
+      <p class="privacy-note">Las lecturas se guardan cifradas en este dispositivo.</p>
+    </section>
+  </main>
+
+  <div id="app-shell" hidden>
+    <main class="page-shell">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">Tu registro personal</p>
+          <h1>Presión y pulso</h1>
+        </div>
+        <button id="lock-now" class="button button-secondary" type="button" aria-label="Bloquear la sesión y solicitar el PIN de nuevo" title="Se solicitará el PIN de nuevo">Bloquear sesión</button>
+      </section>
+
+      <nav class="tabs" aria-label="Secciones de T/Agenda">
+        <button class="tab is-active" type="button" data-view="capture-view" aria-current="page">Registrar</button>
+        <button class="tab" type="button" data-view="history-view">Historial</button>
+        <button class="tab" type="button" data-view="about-view">Información</button>
+      </nav>
+
+      <section id="capture-view" class="view-panel" aria-labelledby="capture-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="capture-title">Registrar lectura</h2>
+            <p class="muted">Ingresa los valores tal como aparecen en tu tensiómetro.</p>
+          </div>
+        </div>
+        <form id="reading-form" class="reading-form" novalidate>
+          <div class="field">
+            <label for="systolic">Presión sistólica <span class="unit">mmHg</span></label>
+            <input id="systolic" name="systolic" type="text" inputmode="numeric" autocomplete="off" aria-describedby="systolic-error">
+            <p id="systolic-error" class="field-error" aria-live="assertive"></p>
+          </div>
+          <div class="field">
+            <label for="diastolic">Presión diastólica <span class="unit">mmHg</span></label>
+            <input id="diastolic" name="diastolic" type="text" inputmode="numeric" autocomplete="off" aria-describedby="diastolic-error">
+            <p id="diastolic-error" class="field-error" aria-live="assertive"></p>
+          </div>
+          <div class="field">
+            <label for="pulse">Pulso <span class="unit">latidos por minuto</span></label>
+            <input id="pulse" name="pulse" type="text" inputmode="numeric" autocomplete="off" aria-describedby="pulse-error">
+            <p id="pulse-error" class="field-error" aria-live="assertive"></p>
+          </div>
+          <p id="reading-summary" class="form-summary" role="alert" hidden></p>
+          <button class="button button-primary" type="submit">Guardar lectura</button>
+        </form>
+        <p class="small-note">La fecha y la hora se asignan al guardar. La aplicación no ofrece diagnóstico médico.</p>
+      </section>
+
+      <section id="history-view" class="view-panel" aria-labelledby="history-title" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="history-title" tabindex="-1">Historial</h2>
+            <p class="muted">Tus lecturas guardadas en este dispositivo.</p>
+          </div>
+        </div>
+        <div id="history-empty" class="empty-state">
+          <p class="empty-icon" aria-hidden="true">◷</p>
+          <h3>Aún no hay lecturas</h3>
+          <p class="muted">Las lecturas que registres aparecerán aquí.</p>
+        </div>
+        <ol id="history-list" class="history-list" aria-label="Lecturas guardadas, de la más reciente a la más antigua"></ol>
+      </section>
+
+      <section id="about-view" class="view-panel" aria-labelledby="about-title" hidden>
+        <h2 id="about-title">Información y privacidad</h2>
+        <div class="info-card">
+          <h3>Uso local</h3>
+          <p>Las lecturas se cifran y se guardan en este dispositivo. No hay cuentas, sincronización ni exportación.</p>
+        </div>
+        <div class="info-card">
+          <h3>Estados visuales</h3>
+          <p>Los colores son una referencia visual; no son un diagnóstico ni una alerta de urgencia. El pulso no cambia el estado.</p>
+        </div>
+        <div class="info-card">
+          <h3>PIN olvidado</h3>
+          <p>Si reinicias el acceso, las lecturas locales se borran permanentemente. No se pueden recuperar.</p>
+          <button id="reset-from-about" class="button button-danger-outline" type="button">Reiniciar y borrar lecturas</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="reading-detail-dialog" class="dialog-card" aria-labelledby="reading-detail-title">
+    <h2 id="reading-detail-title" tabindex="-1">Detalle de lectura</h2>
+    <p id="reading-detail-time" class="muted"></p>
+    <dl class="detail-values">
+      <div><dt>Presión sistólica</dt><dd id="reading-detail-systolic"></dd></div>
+      <div><dt>Presión diastólica</dt><dd id="reading-detail-diastolic"></dd></div>
+      <div><dt>Pulso</dt><dd id="reading-detail-pulse"></dd></div>
+    </dl>
+    <p><span id="reading-detail-status" class="status-pill"></span></p>
+    <div class="dialog-actions">
+      <button class="button button-secondary" type="button" data-close="reading-detail-dialog">Volver al historial</button>
+      <button id="detail-delete" class="button button-danger-outline" type="button">Eliminar</button>
+      <button id="detail-edit" class="button button-primary" type="button">Editar</button>
+    </div>
+  </dialog>
+
+  <dialog id="edit-dialog" class="dialog-card" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">Editar lectura</h2>
+      <p id="edit-date" class="muted"></p>
+      <div class="field">
+        <label for="edit-systolic">Presión sistólica <span class="unit">mmHg</span></label>
+        <input id="edit-systolic" type="text" inputmode="numeric" autocomplete="off" aria-describedby="edit-systolic-error">
+        <p id="edit-systolic-error" class="field-error" aria-live="assertive"></p>
+      </div>
+      <div class="field">
+        <label for="edit-diastolic">Presión diastólica <span class="unit">mmHg</span></label>
+        <input id="edit-diastolic" type="text" inputmode="numeric" autocomplete="off" aria-describedby="edit-diastolic-error">
+        <p id="edit-diastolic-error" class="field-error" aria-live="assertive"></p>
+      </div>
+      <div class="field">
+        <label for="edit-pulse">Pulso <span class="unit">latidos por minuto</span></label>
+        <input id="edit-pulse" type="text" inputmode="numeric" autocomplete="off" aria-describedby="edit-pulse-error">
+        <p id="edit-pulse-error" class="field-error" aria-live="assertive"></p>
+      </div>
+      <p id="edit-summary" class="form-summary" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" type="button" data-close="edit-dialog">Cancelar</button>
+        <button class="button button-primary" type="submit">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" class="dialog-card" aria-labelledby="delete-title">
+    <h2 id="delete-title">¿Eliminar esta lectura?</h2>
+    <p>Esta acción no se puede deshacer.</p>
+    <div class="dialog-actions">
+      <button class="button button-secondary" type="button" data-close="delete-dialog">Cancelar</button>
+      <button id="confirm-delete" class="button button-danger" type="button">Eliminar lectura</button>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="dialog-card" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reiniciar y borrar lecturas</h2>
+    <p>Esto borrará permanentemente las lecturas cifradas de este dispositivo. No hay recuperación, sincronización ni copia externa.</p>
+    <label class="check-row"><input id="reset-confirm-check" type="checkbox"> Entiendo que las lecturas se perderán permanentemente.</label>
+    <div class="dialog-actions">
+      <button class="button button-secondary" type="button" data-close="reset-dialog">Cancelar</button>
+      <button id="confirm-reset" class="button button-danger" type="button" disabled>Borrar y reiniciar</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

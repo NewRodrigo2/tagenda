@@ -236,3 +236,162 @@ Impacto
     • Se mantiene el máximo de tres cifras introducidas y los rangos establecidos.
 Estado
 APROBADA
+
+Decisión 018
+Nombre
+Aclaración de los pares de umbrales de la Decisión 003.
+Descripción
+En la Decisión 003, la expresión «y/o» en los pares de rangos es un error tipográfico. Cada par se lee en el orden sistólica y diastólica, y ambas condiciones deben cumplirse simultáneamente. Por ejemplo, normal corresponde a sistólica 120–129 mmHg y diastólica 80–84 mmHg.
+Motivo
+Aclarar que los intervalos de sistólica y diastólica están emparejados y evitar que un solo valor active una categoría general.
+Impacto
+    • Los pares de D003 se interpretan con conjunción «y».
+    • Las excepciones D005 y D009–D011 mantienen su precedencia ya aprobada.
+    • Las combinaciones que no coincidan con un par de D003 ni con una excepción quedan sin regla aprobada hasta una decisión posterior.
+Estado
+APROBADA
+
+Decisión 019
+Nombre
+Clasificación roja para elevación conjunta.
+Descripción
+Cuando una lectura presenta presión sistólica de 140 mmHg o más y presión diastólica de 90 mmHg o más, la etiqueta será roja. Primero se evalúan las reglas de hipertensión sistólica aislada (D005) y diastólica aislada (D009–D011); si una aplica, se usa esa regla aislada.
+Motivo
+Definir los pares con ambas presiones elevadas aunque las cifras se encuentren en bandas de grado distintas, y completar los ejemplos 140/100, 170/95 y 250/150.
+Impacto
+    • Las lecturas que cumplen ambos límites son rojas, salvo una excepción aislada aplicable.
+    • 250/150 cumple el par de grado 3 de D003 y es roja.
+Estado
+APROBADA
+
+Decisión 020
+Nombre
+Validación y accesibilidad de captura.
+Descripción
+Aplicar los mensajes de error, ubicación y comportamiento accesible aprobados en B4 de PENDIENTES.md. Adoptar los objetivos C1–C3 de tamaño y escalado de controles, contraste WCAG 2.2 AA, foco lógico/visible, asociación y anuncio de errores y manejo accesible de diálogos. Para evaluar la captura, medir desde el formulario listo hasta guardar, con participantes mayores, reportando mediana, p90, errores y finalización sin ayuda.
+Motivo
+Convertir las necesidades de accesibilidad y validación en criterios verificables para la implementación.
+Impacto
+    • No guardar una lectura inválida; mostrar errores claros bajo el campo y enfocar el primero inválido.
+    • Verificar escalado, contraste, TalkBack y confirmaciones en Android objetivo.
+    • La meta de captura es menos de 15 segundos; queda por definir qué estadístico determina aprobación.
+Estado
+APROBADA
+
+Decisión 021
+Nombre
+Modelo de amenazas y diseño inicial de seguridad.
+Descripción
+Aplicar los requisitos y elecciones de seguridad consolidados en DOC-003: protección local cotidiana, PBKDF2-HMAC-SHA-256 calibrado, AES-GCM con nonce único, sobres versionados, clave de sesión en memoria, PIN de cuatro cifras con baja entropía, bloqueo persistente disuasorio, biometría fuera del lanzamiento, caché solo de app shell y almacenamiento/migraciones cifrados.
+Motivo
+Definir una base técnica de privacidad local sin presentar la protección como absoluta o forense.
+Impacto
+    • La seguridad y compatibilidad deben probarse antes de afirmarse.
+    • El alcance no cubre dispositivo comprometido ni ataques offline exhaustivos al PIN.
+    • Quedan detalles de implementación por medir y cerrar, incluidos alcance de la sal KDF y parámetros concretos de derivación.
+Estado
+APROBADA
+
+Decisión 022
+Nombre
+Registro y visualización de fecha/hora.
+Descripción
+Guardar el instante de cada lectura en UTC (`timestamp_utc`) y mostrarlo en la zona horaria vigente del teléfono. No bloquear guardado ni modificar registros históricos ante cambios del reloj del dispositivo.
+Motivo
+Mantener un instante consistente y explicar los límites de un reloj local sin sincronización externa.
+Impacto
+    • Un ajuste manual puede afectar el orden visual y el bloqueo local de 30 segundos.
+Estado
+APROBADA
+
+Decisión 023
+Nombre
+Cobertura de cruces sin regla y validación de rangos técnicos.
+Descripción
+Las combinaciones de presión que no coinciden con D003, D005, D011 ni la regla conjunta D019 quedan sin clasificación. Para captura, se aceptan todos los valores enteros dentro de los límites técnicos aprobados y se rechazan los que queden fuera; no se añaden filtros internos de plausibilidad.
+Motivo
+Evitar clasificar por inferencia las combinaciones no definidas y mantener una validación de entrada clara.
+Impacto
+    • Los cruces marcados sin clasificación en MATRIZ-EXAHUSTIVA.md no reciben color.
+    • No se rechazan valores por “improbables” si están dentro de los rangos técnicos aprobados.
+Estado
+APROBADA
+
+Decisión 024
+Nombre
+Criterio temporal de aceptación de captura.
+Descripción
+La mediana del tiempo para guardar una lectura válida debe ser menor de 15 segundos, medido desde el formulario listo con la aplicación desbloqueada. Reportar también el percentil 90, pero este no es umbral de aprobación.
+Motivo
+Convertir la meta de rapidez en un criterio medible sin mezclar el tiempo de captura con el desbloqueo.
+Impacto
+    • Medir mediana, p90, errores y completitud sin ayuda con las condiciones indicadas en DOC-002.
+Estado
+APROBADA
+
+Decisión 025
+Nombre
+Sal de derivación por bóveda.
+Descripción
+Usar una sal aleatoria por bóveda para la derivación de clave del PIN. AES-GCM mantiene un nonce/IV único por operación de cifrado.
+Motivo
+Definir el alcance de la sal y separar su función del nonce de cada cifrado.
+Impacto
+    • Mantener la sal con los parámetros versionados del sobre cifrado.
+    • Calibrar y documentar el número de iteraciones de PBKDF2 en Android objetivo antes de implementar.
+Estado
+APROBADA
+
+Decisión 026
+Nombre
+Iteraciones iniciales de PBKDF2 calibradas en Galaxy A51.
+Descripción
+Configurar PBKDF2-HMAC-SHA-256 con 800,000 iteraciones como parámetro inicial. En la prueba local del Galaxy A51 (Android 10, Chrome 142), 600,000 iteraciones dieron mediana de 286 ms (máximo 299 ms) y 800,000 dieron mediana de 378 ms (máximo 383 ms), con tres mediciones por ajuste.
+Motivo
+Elegir un coste por encima de la referencia de 600,000 iteraciones de OWASP, manteniendo menos de 0.4 segundos en el dispositivo medido.
+Impacto
+    • El sobre versionado debe guardar el conteo para que pueda actualizarse.
+    • Antes de lanzamiento, repetir mediciones en el dispositivo Android más lento que se incluya entre los objetivos y verificar tiempos bajo condiciones normales de uso.
+    • El PIN de cuatro dígitos continúa siendo vulnerable a búsqueda offline exhaustiva; más iteraciones no cambian ese límite.
+Estado
+APROBADA
+
+Decisión 027
+Nombre
+Detección de teléfonos más lentos aplazada.
+Descripción
+La primera versión usará 800,000 iteraciones PBKDF2 calibradas en el Galaxy A51 de referencia. La detección de dispositivos más lentos y cualquier aviso o ajuste específico se aplazan a una actualización posterior.
+Motivo
+Mantener el alcance inicial centrado en el teléfono Android de referencia y evitar detección de hardware en esta etapa.
+Impacto
+    • No identificar ni adaptar automáticamente la cantidad de iteraciones por modelo/dispositivo en la primera versión.
+    • Si se amplía el conjunto de teléfonos soportados, revisar rendimiento y seguridad antes de cambiar la política.
+Estado
+APROBADA
+
+Decisión 028
+Nombre
+Relación válida entre presión sistólica y diastólica.
+Descripción
+Rechazar toda lectura cuya presión diastólica sea mayor que la sistólica. La igualdad entre ambos valores no se rechaza por esta regla.
+Motivo
+La presión diastólica no puede ser mayor que la sistólica para una lectura admisible en T/Agenda.
+Impacto
+    • Aplicar la regla tanto al registrar como al editar una lectura.
+    • Mostrar el error junto al campo de presión diastólica y no guardar la lectura.
+    • Las combinaciones rechazadas por esta regla no reciben clasificación.
+Estado
+APROBADA
+
+Decisión 029
+Nombre
+Presión diastólica estrictamente menor que la sistólica.
+Descripción
+Rechazar toda lectura cuya presión diastólica sea igual o mayor que la sistólica. Esta decisión ajusta el criterio de D028, que permitía la igualdad.
+Motivo
+El propietario confirma que la diastólica debe ser estrictamente menor que la sistólica para aceptar una lectura.
+Impacto
+    • Aplicar al registrar y editar lecturas; mostrar el error en el campo diastólico y no guardar.
+    • Las lecturas almacenadas anteriormente que incumplen esta regla se conservan, pero se identifican como no válidas y no reciben clasificación hasta que se corrijan o eliminen.
+Estado
+APROBADA
