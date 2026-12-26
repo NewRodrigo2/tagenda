@@ -572,7 +572,7 @@
       await saveReading({ ...values, timestampUtc: new Date().toISOString() });
       readingForm.reset();
       clearFieldErrors(fieldSpecs, readingSummary);
-      $('systolic').focus();
+      switchView('history-view');
       showToast('Lectura guardada.');
     } catch {
       showToast('No se pudo guardar la lectura cifrada.');
