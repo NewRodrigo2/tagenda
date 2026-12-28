@@ -32,6 +32,8 @@
   const resetCheck = $('reset-confirm-check');
   const resetConfirmButton = $('confirm-reset');
   const toast = $('toast');
+  const installButtons = document.querySelectorAll('.install-app-button');
+  let deferredInstallPrompt = null;
 
   let db;
   let vaultMeta;
@@ -562,6 +564,40 @@
   document.addEventListener('keydown', watchActivity);
   document.addEventListener('touchstart', watchActivity, { passive: true });
   window.addEventListener('beforeunload', () => { sessionKey = null; readings = []; });
+
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (isStandalone()) installButtons.forEach(button => { button.hidden = true; });
+
+  window.addEventListener('beforeinstallprompt', event => {
+    if (isStandalone()) return;
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installButtons.forEach(button => { button.hidden = true; });
+    showToast('T/Agenda se instaló en este dispositivo.');
+  });
+  installButtons.forEach(button => button.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) {
+      showToast('Para instalar T/Agenda, abre el menú ⋮ de Chrome y elige “Instalar app”.');
+      return;
+    }
+    const installPrompt = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        installButtons.forEach(installButton => { installButton.hidden = true; });
+        showToast('T/Agenda se agregó a la pantalla de inicio.');
+      } else {
+        showToast('No se instaló T/Agenda. Puedes intentarlo desde el menú ⋮ de Chrome.');
+      }
+    } catch {
+      showToast('Chrome no pudo abrir la instalación. Usa el menú ⋮ de Chrome para instalar T/Agenda.');
+    }
+  }));
 
   authForm.addEventListener('submit', processAuth);
   readingForm.addEventListener('submit', async event => {
